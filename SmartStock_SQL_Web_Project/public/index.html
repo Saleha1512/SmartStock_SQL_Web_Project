@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStock | Inventory Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">S</span><div><b>SmartStock</b><small>MANAGEMENT PORTAL</small></div></div>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav" data-page="products">▤ <span>Products</span></button>
+    <button class="nav" data-page="customers">♙ <span>Customers</span></button>
+    <button class="nav" data-page="orders">▣ <span>Orders</span></button>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Database-connected app</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><small>INVENTORY / OVERVIEW</small><h1 id="page-title">Dashboard</h1></div><div class="profile"><span class="avatar">A</span><div><b>Administrator</b><small>Store manager</small></div></div></header>
+    <section id="dashboard-page" class="page">
+      <div class="welcome"><div><p class="eyebrow">BUSINESS OVERVIEW</p><h2>Good to see you, Admin.</h2><p>Here is what is happening with your inventory today.</p></div><button class="primary" onclick="showPage('orders')">＋ Create order</button></div>
+      <div class="stats">
+        <article class="stat"><span>Total products</span><strong id="product-count">—</strong><small>Products in catalogue</small></article>
+        <article class="stat"><span>Total customers</span><strong id="customer-count">—</strong><small>Registered customers</small></article>
+        <article class="stat"><span>Total orders</span><strong id="order-count">—</strong><small>Orders recorded</small></article>
+        <article class="stat"><span>Total revenue</span><strong id="revenue">₹0</strong><small>Excluding cancelled orders</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Sales performance</h3><p>Monthly revenue overview</p></div></div><canvas id="sales-chart"></canvas></article>
+        <article class="panel"><div class="panel-head"><div><h3>Low stock alerts</h3><p>Products at or below reorder level</p></div></div><div id="low-stock" class="stock-list"></div></article>
+      </div>
+    </section>
+    <section id="products-page" class="page hidden">
+      <div class="toolbar"><input id="product-search" placeholder="Search product name or SKU..." oninput="loadProducts()"><button class="primary" onclick="openProductModal()">＋ Add product</button></div>
+      <div class="panel table-panel"><div class="panel-head"><div><h3>Product catalogue</h3><p>Manage your products and stock levels</p></div></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>ACTION</th></tr></thead><tbody id="products-table"></tbody></table></div></div>
+    </section>
+    <section id="customers-page" class="page hidden">
+      <div class="toolbar"><div><h3>Customer directory</h3><p class="muted">Your registered customers</p></div><button class="primary" onclick="openCustomerModal()">＋ Add customer</button></div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>NAME</th><th>EMAIL</th><th>PHONE</th><th>JOINED</th></tr></thead><tbody id="customers-table"></tbody></table></div></div>
+    </section>
+    <section id="orders-page" class="page hidden">
+      <div class="toolbar"><div><h3>Order management</h3><p class="muted">Create orders and review order history</p></div><button class="primary" onclick="openOrderModal()">＋ New order</button></div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>ITEMS</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="orders-table"></tbody></table></div></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop"><div class="modal"><div class="modal-head"><h2 id="modal-title">Add product</h2><button class="close" onclick="closeModal()">×</button></div><form id="modal-form"></form></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
